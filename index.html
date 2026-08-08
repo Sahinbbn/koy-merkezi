@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Köy Merkezi - CoC Düzenleri</title>
+<style>
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+header{padding:30px 18px;text-align:center;background:linear-gradient(135deg,#17345a,#175a3d)}
+main{max-width:1000px;margin:auto;padding:20px}
+.panel,.card{background:#1b2632;border:1px solid #344556;border-radius:16px}
+.panel{padding:18px;margin-bottom:18px}
+select,input,button{width:100%;padding:13px;margin-top:8px;border-radius:10px;font-size:16px;box-sizing:border-box}
+select,input{background:#101820;color:#fff;border:1px solid #425466}
+button{border:0;background:#e7a72b;font-weight:bold;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{overflow:hidden}.preview{height:145px;display:grid;place-items:center;font-size:55px;background:#263b4d}
+.info{padding:15px}.tag{font-size:12px;background:#2c7655;padding:5px 9px;border-radius:20px}
+.small{color:#adbdca;font-size:13px}
+footer{text-align:center;color:#8493a0;padding:25px;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>🏰 Köy Merkezi</h1><p>Clash of Clans köy düzenlerini bul ve incele.</p></header>
+<main>
+<section class="panel">
+<label>Belediye Binası</label>
+<select id="th"><option value="all">Tümü</option></select>
+<label>Düzen ara</label>
+<input id="q" placeholder="Savaş, kupa, farm...">
+</section>
+<section id="grid" class="grid"></section>
+</main>
+<footer>Topluluk sitesi konsepti. Clash of Clans markası ilgili hak sahiplerine aittir.</footer>
+<script>
+const data=[];
+for(let i=1;i<=18;i++)data.push(
+{th:i,type:"Savaş",name:`TH${i} Savaş Düzeni`,icon:"⚔️"},
+{th:i,type:"Kupa",name:`TH${i} Kupa Düzeni`,icon:"🏆"},
+{th:i,type:"Farm",name:`TH${i} Farm Düzeni`,icon:"💰"});
+const sel=document.querySelector("#th");
+for(let i=1;i<=18;i++)sel.insertAdjacentHTML("beforeend",`<option value="${i}">TH ${i}</option>`);
+function render(){
+ const t=sel.value,q=document.querySelector("#q").value.toLowerCase();
+ const a=data.filter(x=>(t==="all"||x.th==t)&&(x.name+" "+x.type).toLowerCase().includes(q));
+ document.querySelector("#grid").innerHTML=a.map(x=>`
+ <article class="card"><div class="preview">${x.icon}</div>
+ <div class="info"><span class="tag">TH ${x.th} • ${x.type}</span>
+ <h3>${x.name}</h3><p class="small">Gerçek köy bağlantısı bu düzene eklendiğinde buton Clash of Clans'a yönlendirecek.</p>
+ <button onclick="alert('Gerçek Clash of Clans köy bağlantısını eklediğimizde burada açılacak.')">🏰 Köyü Kopyala</button>
+ </div></article>`).join("");
+}
+sel.onchange=render;document.querySelector("#q").oninput=render;render();
+</script>
+</body>
+</html>
